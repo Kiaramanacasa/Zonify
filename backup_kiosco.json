@@ -1,0 +1,131 @@
+{
+  "direccion": "Pellegrini 1200, Rosario, Argentina",
+  "rubro": "kiosco",
+  "radio_metros": 500,
+  "lat": -32.9569614,
+  "lon": -60.6421636,
+  "negocios": [
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9544394,
+      "lon": -60.6439958,
+      "rating": 4.5,
+      "reviews": 2792
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9542528,
+      "lon": -60.6431304,
+      "rating": 4.5,
+      "reviews": 2792
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9567385,
+      "lon": -60.6430215,
+      "rating": 3.6,
+      "reviews": 4922
+    },
+    {
+      "nombre": "Cyber Coyote",
+      "lat": -32.9553216,
+      "lon": -60.6446252,
+      "rating": 3.6,
+      "reviews": 313
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9556353,
+      "lon": -60.6447628,
+      "rating": 3.6,
+      "reviews": 4922
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9567495,
+      "lon": -60.6448342,
+      "rating": 3.6,
+      "reviews": 4922
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9567248,
+      "lon": -60.6449501,
+      "rating": 3.6,
+      "reviews": 4922
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9566728,
+      "lon": -60.6433631,
+      "rating": 3.6,
+      "reviews": 4922
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9571404,
+      "lon": -60.6451197,
+      "rating": 3.6,
+      "reviews": 4922
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.954196,
+      "lon": -60.6443501,
+      "rating": 4.5,
+      "reviews": 2792
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9572696,
+      "lon": -60.6439534,
+      "rating": 3.6,
+      "reviews": 4922
+    },
+    {
+      "nombre": "Jorgito el Potro",
+      "lat": -32.9580131,
+      "lon": -60.644073,
+      "rating": 4,
+      "reviews": 22
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9601301,
+      "lon": -60.6443877,
+      "rating": 3.6,
+      "reviews": 4922
+    },
+    {
+      "nombre": "San Valentín",
+      "lat": -32.9600697,
+      "lon": -60.6446438,
+      "rating": 3.4,
+      "reviews": 5
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.95466,
+      "lon": -60.6429866,
+      "rating": 3.6,
+      "reviews": 4922
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9540573,
+      "lon": -60.6383957,
+      "rating": 4,
+      "reviews": 2772
+    }
+  ],
+  "score": 44.8,
+  "detalle_score": {
+    "cantidad_negocios": 16,
+    "total_reviews": 55786,
+    "rating_promedio": 3.81,
+    "demanda_normalizada": 1.0,
+    "saturacion_normalizada": 1.0,
+    "oportunidad_por_insatisfaccion": 0.239
+  },
+  "explicacion": "Mirá, abrir un kiosco en esa altura de Pellegrini **no es lo más aconsejable en este momento**, ya que la evaluación general de la zona nos da un resultado tirando a bajo. \n\nSi bien pasa una cantidad enorme de gente y la demanda de consumo en la calle es altísima, el gran problema es que la zona está súper saturada de competidores. Además, los kioscos que ya están instalados cumplen bastante bien con lo que busca el cliente, por lo que ganarse un lugar va a ser una pelea dura y costosa. \n\nTe recomiendo buscar un local a un par de cuadras hacia las calles aledañas donde la oferta no sea tan pesada, o bien, si decidís ponerlo ahí, diferenciarte ofreciendo algo muy específico que los demás no tengan, como cafetería al paso o productos importados."
+}

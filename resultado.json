@@ -1,0 +1,26 @@
+{
+  "direccion": "Bulevar Oroño y Pellegrini, Rosario",
+  "rubro": "gimnasio",
+  "radio_metros": 800,
+  "lat": -32.952,
+  "lon": -60.655,
+  "negocios": [
+    {
+      "nombre": "Gimnasio Namaste",
+      "lat": -32.9490625,
+      "lon": -60.647714,
+      "rating": 4.8,
+      "reviews": 149
+    }
+  ],
+  "score": 50.1,
+  "detalle_score": {
+    "cantidad_negocios": 1,
+    "total_reviews": 149,
+    "rating_promedio": 4.8,
+    "demanda_normalizada": 0.298,
+    "saturacion_normalizada": 0.067,
+    "oportunidad_por_insatisfaccion": 0.04
+  },
+  "explicacion": "Abrir un gimnasio en la esquina de Oroño y Pellegrini representa una oportunidad intermedia: tiene potencial, pero no es un negocio de éxito garantizado sin una buena estrategia. La buena noticia es que la zona no está para nada saturada de opciones y existe un público activo en la zona que busca este tipo de servicio. Sin embargo, el único rival fuerte que opera allí hace un trabajo excelente y tiene a sus clientes profundamente conformes con lo que ofrece. Por eso, te recomiendo avanzar solo si podés diferenciarte claramente de ellos, apostando a un tipo de entrenamiento específico, mejores instalaciones u horarios de atención que esa competencia hoy no esté cubriendo."
+}

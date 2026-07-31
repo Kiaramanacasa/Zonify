@@ -1,0 +1,117 @@
+{
+  "direccion": "San Martín 800, Rosario, Argentina",
+  "rubro": "farmacia",
+  "radio_metros": 500,
+  "lat": -32.9466441,
+  "lon": -60.636725,
+  "negocios": [
+    {
+      "nombre": "Farma & Cia",
+      "lat": -32.9458818,
+      "lon": -60.6397079,
+      "rating": 3.8,
+      "reviews": 35
+    },
+    {
+      "nombre": "Farmacia de la Plaza",
+      "lat": -32.9469827,
+      "lon": -60.633848,
+      "rating": 4,
+      "reviews": 83
+    },
+    {
+      "nombre": "Farmacia Maipú",
+      "lat": -32.9494253,
+      "lon": -60.6360328,
+      "rating": 3.7,
+      "reviews": 79
+    },
+    {
+      "nombre": "Farmacia del Águila",
+      "lat": -32.9484282,
+      "lon": -60.6353744,
+      "rating": 4.7,
+      "reviews": 24
+    },
+    {
+      "nombre": "Vitantonio",
+      "lat": -32.9484463,
+      "lon": -60.6402442,
+      "rating": 4.7,
+      "reviews": 63
+    },
+    {
+      "nombre": "Embon",
+      "lat": -32.946059,
+      "lon": -60.6408698,
+      "rating": 3,
+      "reviews": 84
+    },
+    {
+      "nombre": "Far+One",
+      "lat": -32.9469501,
+      "lon": -60.6363036,
+      "rating": 1,
+      "reviews": 6
+    },
+    {
+      "nombre": "Farmacia Inglesa",
+      "lat": -32.9447584,
+      "lon": -60.6376621,
+      "rating": 4.3,
+      "reviews": 51
+    },
+    {
+      "nombre": "Suiza",
+      "lat": -32.9471908,
+      "lon": -60.6382503,
+      "rating": null,
+      "reviews": 0
+    },
+    {
+      "nombre": "Mabe",
+      "lat": -32.9449228,
+      "lon": -60.6406008,
+      "rating": 5,
+      "reviews": 2
+    },
+    {
+      "nombre": "Magistral",
+      "lat": -32.9454417,
+      "lon": -60.6348539,
+      "rating": 4.9,
+      "reviews": 601
+    },
+    {
+      "nombre": "Farmashop",
+      "lat": -32.9432703,
+      "lon": -60.635698,
+      "rating": 3.4,
+      "reviews": 368
+    },
+    {
+      "nombre": "Farmacia Rosario",
+      "lat": -32.9437487,
+      "lon": -60.6405766,
+      "rating": 3.9,
+      "reviews": 155
+    },
+    {
+      "nombre": "Bono",
+      "lat": -32.9440112,
+      "lon": -60.6381753,
+      "rating": 3.3,
+      "reviews": 4
+    }
+  ],
+  "score": 47.4,
+  "detalle_score": {
+    "cantidad_negocios": 14,
+    "total_reviews": 1555,
+    "rating_promedio": 3.82,
+    "demanda_normalizada": 1.0,
+    "saturacion_normalizada": 0.933,
+    "oportunidad_por_insatisfaccion": 0.235
+  },
+  "explicacion": "Hoy por hoy, abrir una farmacia en la zona de San Martín al 800 en Rosario es una apuesta arriesgada y poco conveniente. El motivo principal es que la zona está muy saturada de competidores, aunque la buena noticia es que hay un volumen enorme de clientes buscando el servicio y la atención que reciben hoy por parte de los locales actuales es bastante mejorable. Mi recomendación concreta es que busques una ubicación cercana con menos farmacias alrededor o, si decides instalarte ahí de todos modos, te diferencies fuerte con atención personalizada, horarios extendidos y envíos a domicilio para sacarle clientes a los comercios del barrio."
+}
