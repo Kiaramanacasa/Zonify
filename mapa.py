@@ -16,6 +16,7 @@ aunque el script que lo genera no la necesita.
 """
 
 import argparse
+import html as html_lib
 import json
 
 def _color_por_rating(rating):
@@ -38,6 +39,8 @@ def generar_mapa(resultado: dict) -> str:
     rubro = resultado["rubro"]
     score = resultado["score"]
     senales = resultado.get("senales", [])
+    direccion_html = html_lib.escape(str(direccion))
+    rubro_html = html_lib.escape(str(rubro).capitalize())
 
     marcadores_js = []
     for n in negocios:
@@ -48,7 +51,9 @@ def generar_mapa(resultado: dict) -> str:
         reviews = n.get("reviews", 0)
         rating_txt = f"{rating}⭐" if rating is not None else "Sin rating"
         color = _color_por_rating(rating)
-        popup = json.dumps(f"{nombre_mostrado}<br>{rating_txt} ({reviews} reseñas)")
+        nombre_html = html_lib.escape(str(nombre_mostrado))
+        rating_html = html_lib.escape(str(rating_txt))
+        popup = json.dumps(f"{nombre_html}<br>{rating_html} ({reviews} reseñas)")
         marcadores_js.append(
             f"""L.circleMarker([{n['lat']}, {n['lon']}], {{
                 radius: 8, color: '{color}', fillColor: '{color}', fillOpacity: 0.8, weight: 2
@@ -56,14 +61,16 @@ def generar_mapa(resultado: dict) -> str:
         )
     marcadores_js_str = "\n            ".join(marcadores_js)
 
-    lista_senales_html = "".join(f"<li>{s}</li>" for s in senales)
+    lista_senales_html = "".join(
+        f"<li>{html_lib.escape(str(s))}</li>" for s in senales
+    )
     bloque_senales = f"<ul style='margin:8px 0 0 0; padding-left:20px;'>{lista_senales_html}</ul>" if senales else ""
 
     html = f"""<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Zonify — {direccion}</title>
+<title>Ubify — {direccion_html}</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style>
@@ -88,7 +95,7 @@ def generar_mapa(resultado: dict) -> str:
 <body>
 
 <div id="panel">
-  <h2>{rubro.capitalize()} — {direccion}</h2>
+  <h2>{rubro_html} — {direccion_html}</h2>
   <div class="sub">Radio de búsqueda: {radio_metros} m · {len(negocios)} negocios encontrados</div>
 </div>
 
@@ -112,7 +119,7 @@ def generar_mapa(resultado: dict) -> str:
   // Punto buscado
   L.circleMarker([{lat}, {lon}], {{
     radius: 10, color: '#2563EB', fillColor: '#2563EB', fillOpacity: 1, weight: 3
-  }}).addTo(map).bindPopup("Ubicación buscada<br>{direccion}").openPopup();
+  }}).addTo(map).bindPopup({json.dumps(f"Ubicación buscada<br>{direccion_html}")}).openPopup();
 
   // Radio de búsqueda
   L.circle([{lat}, {lon}], {{

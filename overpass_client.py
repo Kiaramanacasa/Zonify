@@ -7,11 +7,16 @@ todo el mundo, así que para la demo en vivo conviene tener resultados de
 respaldo ya guardados (ver riesgos en el PDF).
 """
 
-import requests
+import os
 import time
+
+import requests
 from config import RUBROS
 
-OVERPASS_URL = "https://overpass-api.de/api/interpreter"
+OVERPASS_URL = (
+    os.environ.get("OVERPASS_URL")
+    or "https://overpass-api.de/api/interpreter"
+)
 
 
 def buscar_competencia(lat: float, lon: float, rubro: str, radio_metros: int) -> list[dict]:
@@ -47,28 +52,32 @@ def buscar_competencia(lat: float, lon: float, rubro: str, radio_metros: int) ->
     headers = {
         # overpass-api.de empezó a rechazar con 406 los requests sin un
         # User-Agent descriptivo (el genérico "python-requests/x.x" no sirve)
-        "User-Agent": "ZonaClara-Hackathon/0.1 (contacto@ejemplo.com)",
+        "User-Agent": "Ubify-Hackathon/0.1 (contacto@ejemplo.com)",
         "Accept": "application/json",
-        "Accept-Encoding": "gzip, deflate, br",
+        "Accept-Encoding": "gzip, deflate",
     }
 
-    data = None
     ultimo_error = None
-
-    for intento in range(1, 4):  # hasta 3 intentos
+    for intento in range(2):
         try:
-            resp = requests.post(OVERPASS_URL, data={"data": query}, headers=headers, timeout=30)
+            # Las consultas del MVP son cortas. GET evita timeouts observados en
+            # el proxy POST del endpoint publico durante la demo.
+            resp = requests.get(
+                OVERPASS_URL,
+                params={"data": query},
+                headers=headers,
+                timeout=35,
+            )
             resp.raise_for_status()
-            data = resp.json()
-            break  # si funcionó, salimos del loop
-        except Exception as e:
-            ultimo_error = e
-            print(f"  Intento {intento}/3 falló: {e}")
-            if intento < 3:
-                time.sleep(3)  # esperamos 3 segundos antes de reintentar
+            break
+        except requests.RequestException as error:
+            ultimo_error = error
+            if intento == 0:
+                time.sleep(1)
+    else:
+        raise RuntimeError(f"Overpass no respondio despues de 2 intentos: {ultimo_error}")
 
-    if data is None:
-        raise ultimo_error
+    data = resp.json()
 
     negocios = []
     for el in data.get("elements", []):
