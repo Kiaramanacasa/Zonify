@@ -1,139 +1,84 @@
 {
-  "direccion": "Pellegrini 1200, Rosario, Argentina",
-  "rubro": "kiosco",
+  "direccion": "Córdoba 1500, Rosario, Argentina",
+  "rubro": "cafeteria",
   "radio_metros": 500,
-  "lat": -32.9569614,
-  "lon": -60.6421636,
+  "lat": -32.9216534,
+  "lon": -60.8098401,
   "negocios": [
     {
+      "nombre": "Café Premium",
+      "lat": -32.9200459,
+      "lon": -60.813792,
+      "rating": 4.9,
+      "reviews": 36
+    },
+    {
+      "nombre": "Occasio Café Club",
+      "lat": -32.9178318,
+      "lon": -60.8122146,
+      "rating": 4.6,
+      "reviews": 146
+    },
+    {
+      "nombre": "Sens",
+      "lat": -32.9232584,
+      "lon": -60.81197,
+      "rating": 4.2,
+      "reviews": 190
+    },
+    {
+      "nombre": "Inhala & Co",
+      "lat": -32.9219223,
+      "lon": -60.8076927,
+      "rating": 4.8,
+      "reviews": 539
+    },
+    {
+      "nombre": "Absoluto Coffee & Drinks",
+      "lat": -32.920026,
+      "lon": -60.8124155,
+      "rating": 4.9,
+      "reviews": 75
+    },
+    {
+      "nombre": "Ola Bombón",
+      "lat": -32.9216039,
+      "lon": -60.8095894,
+      "rating": 4.6,
+      "reviews": 1089
+    },
+    {
       "nombre": "Sin nombre",
-      "lat": -32.9544394,
-      "lon": -60.6439958,
+      "lat": -32.9208893,
+      "lon": -60.81237,
       "rating": null,
       "reviews": 0
     },
     {
-      "nombre": "Sin nombre",
-      "lat": -32.9542528,
-      "lon": -60.6431304,
-      "rating": null,
-      "reviews": 0
-    },
-    {
-      "nombre": "Sin nombre",
-      "lat": -32.9567385,
-      "lon": -60.6430215,
-      "rating": null,
-      "reviews": 0
-    },
-    {
-      "nombre": "Cyber Coyote",
-      "lat": -32.9553216,
-      "lon": -60.6446252,
-      "rating": 3.6,
-      "reviews": 313
-    },
-    {
-      "nombre": "Sin nombre",
-      "lat": -32.9556353,
-      "lon": -60.6447628,
-      "rating": null,
-      "reviews": 0
-    },
-    {
-      "nombre": "Sin nombre",
-      "lat": -32.9567495,
-      "lon": -60.6448342,
-      "rating": null,
-      "reviews": 0
-    },
-    {
-      "nombre": "Sin nombre",
-      "lat": -32.9567248,
-      "lon": -60.6449501,
-      "rating": null,
-      "reviews": 0
-    },
-    {
-      "nombre": "Sin nombre",
-      "lat": -32.9566728,
-      "lon": -60.6433631,
-      "rating": null,
-      "reviews": 0
-    },
-    {
-      "nombre": "Sin nombre",
-      "lat": -32.9571404,
-      "lon": -60.6451197,
-      "rating": null,
-      "reviews": 0
-    },
-    {
-      "nombre": "Sin nombre",
-      "lat": -32.954196,
-      "lon": -60.6443501,
-      "rating": null,
-      "reviews": 0
-    },
-    {
-      "nombre": "Sin nombre",
-      "lat": -32.9572696,
-      "lon": -60.6439534,
-      "rating": null,
-      "reviews": 0
-    },
-    {
-      "nombre": "Jorgito el Potro",
-      "lat": -32.9580131,
-      "lon": -60.644073,
-      "rating": 4,
-      "reviews": 22
-    },
-    {
-      "nombre": "Sin nombre",
-      "lat": -32.9601301,
-      "lon": -60.6443877,
-      "rating": null,
-      "reviews": 0
-    },
-    {
-      "nombre": "San Valentín",
-      "lat": -32.9600697,
-      "lon": -60.6446438,
-      "rating": 3.4,
-      "reviews": 5
-    },
-    {
-      "nombre": "Sin nombre",
-      "lat": -32.95466,
-      "lon": -60.6429866,
-      "rating": null,
-      "reviews": 0
-    },
-    {
-      "nombre": "Sin nombre",
-      "lat": -32.9540573,
-      "lon": -60.6383957,
-      "rating": null,
-      "reviews": 0
+      "nombre": "Bonne Francie",
+      "lat": -32.9215598,
+      "lon": -60.813404,
+      "rating": 4.7,
+      "reviews": 60
     }
   ],
-  "score": 38.7,
+  "uso_cache": false,
+  "score": 53.7,
   "detalle_score": {
-    "cantidad_negocios": 16,
-    "total_reviews": 340,
-    "rating_promedio": 3.67,
-    "demanda_normalizada": 0.68,
-    "saturacion_normalizada": 1.0,
-    "oportunidad_por_insatisfaccion": 0.267,
-    "densidad_zona_hab_ha": 145.07,
-    "densidad_normalizada": 0.725,
+    "cantidad_negocios": 8,
+    "total_reviews": 2135,
+    "rating_promedio": 4.67,
+    "demanda_normalizada": 1.0,
+    "saturacion_normalizada": 0.533,
+    "oportunidad_por_insatisfaccion": 0.066,
+    "densidad_zona_hab_ha": 18.74,
+    "densidad_normalizada": 0.094,
     "usa_dato_indec": true
   },
   "senales": [
-    "Alta competencia del mismo rubro en la zona",
     "Buen volumen de clientes potenciales (por reseñas del rubro en la zona)",
-    "Alta densidad de población permanente en la zona"
+    "La competencia existente está bien valorada por sus clientes (va a costar diferenciarse)",
+    "Baja densidad de población permanente en la zona (más zona de paso que de barrio)"
   ],
-  "explicacion": "Hoy en día no resulta muy aconsejable abrir un kiosco en esa altura de Pellegrini, ya que el análisis muestra señales de un mercado bastante exigente y peleado. Si bien la zona tiene un flujo constante de gente y muchísimos vecinos en el barrio que compran activamente en este tipo de locales, la avenida ya se encuentra sumamente saturada de comercios de tu mismo rubro. La ventaja es que el servicio de la competencia actual es apenas aceptable y deja espacio para superarlos en atención, aunque repartirse a los clientes entre tantas opciones requerirá un esfuerzo grande. Como recomendación concreta, te conviene buscar una ubicación cercana con menor competencia o, si decidís apostar por esta cuadra, diferenciarte desde el primer día con un horario extendido, servicios extra o productos que hoy tus vecinos no estén ofreciendo."
+  "explicacion": "Abrir tu cafetería en esta ubicación presenta un atractivo intermedio, por lo que es una oportunidad que requiere cautela y una estrategia muy clara. Si bien hay un volumen muy alto de consumo y un constante movimiento de personas en la zona, la cantidad de vecinos fijos en el barrio es baja, por lo que tu negocio dependerá casi exclusivamente del público de paso y de las oficinas cercanas. Además, en la misma cuadra y alrededores ya operan varios comercios del rubro muy bien valorados por sus clientes, lo que indica que te vas a encontrar con un mercado exigente y bien atendido. Por eso, si decidís avanzar, la recomendación concreta es apostar por una propuesta claramente diferenciada —como formatos al paso super ágiles para trabajadores de la zona o un tipo de café de especialidad único— que te permita destacar frente a las opciones que ya están afianzadas."
 }
