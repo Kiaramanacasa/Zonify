@@ -27,7 +27,7 @@ from indec_client import obtener_densidad_zona
 from score import calcular_score, generar_senales
 from gemini_client import generar_explicacion
 
-CACHE_FILE = "resultado.json"
+CACHE_FILE = "cache_competencia.json"
 
 def consultar_competencia_con_fallback(lat, lon, rubro, radio_metros):
     """Intenta Overpass. Si falla, usa el último resultado cacheado."""

@@ -20,6 +20,8 @@ def geocodificar(direccion: str) -> tuple[float, float]:
         "q": direccion,
         "format": "json",
         "limit": 1,
+        "viewbox": "-60.80,-32.85,-60.60,-33.10",  # bounding box de Rosario
+        "bounded": 1,  # fuerza a que el resultado esté DENTRO de ese box
     }
     headers = {
         # Nominatim requiere un User-Agent que identifique la app

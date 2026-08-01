@@ -2,83 +2,55 @@
   "direccion": "Córdoba 1500, Rosario, Argentina",
   "rubro": "cafeteria",
   "radio_metros": 500,
-  "lat": -32.9216534,
-  "lon": -60.8098401,
+  "lat": -32.9431319,
+  "lon": -60.6566922,
   "negocios": [
     {
-      "nombre": "Café Premium",
-      "lat": -32.9200459,
-      "lon": -60.813792,
-      "rating": 4.9,
-      "reviews": 36
+      "nombre": "Starbucks",
+      "lat": -32.9435643,
+      "lon": -60.653543,
+      "rating": 4.1,
+      "reviews": 6569
     },
     {
-      "nombre": "Occasio Café Club",
-      "lat": -32.9178318,
-      "lon": -60.8122146,
-      "rating": 4.6,
-      "reviews": 146
+      "nombre": "Esquina Alvear",
+      "lat": -32.943405,
+      "lon": -60.6544504,
+      "rating": 3.7,
+      "reviews": 1197
     },
     {
-      "nombre": "Sens",
-      "lat": -32.9232584,
-      "lon": -60.81197,
+      "nombre": "Moca - Cada de café",
+      "lat": -32.9456106,
+      "lon": -60.6567661,
       "rating": 4.2,
-      "reviews": 190
+      "reviews": 1289
     },
     {
-      "nombre": "Inhala & Co",
-      "lat": -32.9219223,
-      "lon": -60.8076927,
-      "rating": 4.8,
-      "reviews": 539
-    },
-    {
-      "nombre": "Absoluto Coffee & Drinks",
-      "lat": -32.920026,
-      "lon": -60.8124155,
-      "rating": 4.9,
-      "reviews": 75
-    },
-    {
-      "nombre": "Ola Bombón",
-      "lat": -32.9216039,
-      "lon": -60.8095894,
-      "rating": 4.6,
-      "reviews": 1089
-    },
-    {
-      "nombre": "Sin nombre",
-      "lat": -32.9208893,
-      "lon": -60.81237,
-      "rating": null,
-      "reviews": 0
-    },
-    {
-      "nombre": "Bonne Francie",
-      "lat": -32.9215598,
-      "lon": -60.813404,
-      "rating": 4.7,
-      "reviews": 60
+      "nombre": "La Biela",
+      "lat": -32.9431797,
+      "lon": -60.6573709,
+      "rating": 4.2,
+      "reviews": 84
     }
   ],
   "uso_cache": false,
-  "score": 53.7,
+  "score": 75.5,
   "detalle_score": {
-    "cantidad_negocios": 8,
-    "total_reviews": 2135,
-    "rating_promedio": 4.67,
+    "cantidad_negocios": 4,
+    "total_reviews": 9139,
+    "rating_promedio": 4.05,
     "demanda_normalizada": 1.0,
-    "saturacion_normalizada": 0.533,
-    "oportunidad_por_insatisfaccion": 0.066,
-    "densidad_zona_hab_ha": 18.74,
-    "densidad_normalizada": 0.094,
+    "saturacion_normalizada": 0.267,
+    "oportunidad_por_insatisfaccion": 0.19,
+    "densidad_zona_hab_ha": 160.4,
+    "densidad_normalizada": 0.802,
     "usa_dato_indec": true
   },
   "senales": [
     "Buen volumen de clientes potenciales (por reseñas del rubro en la zona)",
     "La competencia existente está bien valorada por sus clientes (va a costar diferenciarse)",
-    "Baja densidad de población permanente en la zona (más zona de paso que de barrio)"
+    "Alta densidad de población permanente en la zona"
   ],
-  "explicacion": "Abrir tu cafetería en esta ubicación presenta un atractivo intermedio, por lo que es una oportunidad que requiere cautela y una estrategia muy clara. Si bien hay un volumen muy alto de consumo y un constante movimiento de personas en la zona, la cantidad de vecinos fijos en el barrio es baja, por lo que tu negocio dependerá casi exclusivamente del público de paso y de las oficinas cercanas. Además, en la misma cuadra y alrededores ya operan varios comercios del rubro muy bien valorados por sus clientes, lo que indica que te vas a encontrar con un mercado exigente y bien atendido. Por eso, si decidís avanzar, la recomendación concreta es apostar por una propuesta claramente diferenciada —como formatos al paso super ágiles para trabajadores de la zona o un tipo de café de especialidad único— que te permita destacar frente a las opciones que ya están afianzadas."
+  "explicacion": "Abrir tu cafetería en la zona de Córdoba al 1500 en Rosario es una opción muy conveniente y prometedora, sustentada en una evaluación general altamente positiva. Esto se debe a que existe un gran movimiento de gente impulsado por una altísima concentración de vecinos en el barrio, sumado a un enorme volumen de personas que ya consumen habitualmente en locales del rubro. Sin embargo, se trata de un mercado exigente: aunque la zona no está saturada de competidores, los pocos locales que existen atienden muy bien a la clientela y tienen una reputación excelente. Por eso, mi recomendación concreta es que avances con la apertura pero enfocándote en una propuesta con una identidad bien marcada —como café de especialidad, pastelería exclusiva o un ambiente ideal para trabajar— que te permita destacarte y captar a ese público que busca una experiencia superior."
 }

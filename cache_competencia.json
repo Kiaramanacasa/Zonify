@@ -1,0 +1,25 @@
+{
+  "data": [
+    {
+      "nombre": "Starbucks",
+      "lat": -32.9435643,
+      "lon": -60.653543
+    },
+    {
+      "nombre": "Esquina Alvear",
+      "lat": -32.943405,
+      "lon": -60.6544504
+    },
+    {
+      "nombre": "Moca - Cada de café",
+      "lat": -32.9456106,
+      "lon": -60.6567661
+    },
+    {
+      "nombre": "La Biela",
+      "lat": -32.9431797,
+      "lon": -60.6573709
+    }
+  ],
+  "timestamp": "2026-08-01T12:22:19.304685"
+}
