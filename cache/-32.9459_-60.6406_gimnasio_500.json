@@ -1,0 +1,35 @@
+{
+  "data": [
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9465026,
+      "lon": -60.6450907
+    },
+    {
+      "nombre": "Smart Fit",
+      "lat": -32.9443084,
+      "lon": -60.6362853
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9437063,
+      "lon": -60.6394735
+    },
+    {
+      "nombre": "Training Center",
+      "lat": -32.9449472,
+      "lon": -60.635567
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9476561,
+      "lon": -60.6380978
+    },
+    {
+      "nombre": "Estilo Activo",
+      "lat": -32.9423174,
+      "lon": -60.6416233
+    }
+  ],
+  "timestamp": "2026-08-01T13:06:09.605879"
+}

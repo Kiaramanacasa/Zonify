@@ -1,0 +1,35 @@
+{
+  "data": [
+    {
+      "nombre": "San Jorge",
+      "lat": -32.9581485,
+      "lon": -60.6371666
+    },
+    {
+      "nombre": "Red Farma Shop",
+      "lat": -32.9585526,
+      "lon": -60.6325296
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9552824,
+      "lon": -60.6382072
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9540846,
+      "lon": -60.6326747
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9547892,
+      "lon": -60.6358837
+    },
+    {
+      "nombre": "Castini",
+      "lat": -32.9555012,
+      "lon": -60.6305383
+    }
+  ],
+  "timestamp": "2026-08-01T13:40:44.196364"
+}

@@ -1,0 +1,75 @@
+{
+  "data": [
+    {
+      "nombre": "Farma & Cia",
+      "lat": -32.9458818,
+      "lon": -60.6397079
+    },
+    {
+      "nombre": "Farmacia de la Plaza",
+      "lat": -32.9469827,
+      "lon": -60.633848
+    },
+    {
+      "nombre": "Farmacia Maipú",
+      "lat": -32.9494253,
+      "lon": -60.6360328
+    },
+    {
+      "nombre": "Farmacia del Águila",
+      "lat": -32.9484282,
+      "lon": -60.6353744
+    },
+    {
+      "nombre": "Vitantonio",
+      "lat": -32.9484463,
+      "lon": -60.6402442
+    },
+    {
+      "nombre": "Embon",
+      "lat": -32.946059,
+      "lon": -60.6408698
+    },
+    {
+      "nombre": "Far+One",
+      "lat": -32.9469501,
+      "lon": -60.6363036
+    },
+    {
+      "nombre": "Farmacia Inglesa",
+      "lat": -32.9447584,
+      "lon": -60.6376621
+    },
+    {
+      "nombre": "Suiza",
+      "lat": -32.9471908,
+      "lon": -60.6382503
+    },
+    {
+      "nombre": "Mabe",
+      "lat": -32.9449228,
+      "lon": -60.6406008
+    },
+    {
+      "nombre": "Magistral",
+      "lat": -32.9454417,
+      "lon": -60.6348539
+    },
+    {
+      "nombre": "Farmashop",
+      "lat": -32.9432703,
+      "lon": -60.635698
+    },
+    {
+      "nombre": "Farmacia Rosario",
+      "lat": -32.9437487,
+      "lon": -60.6405766
+    },
+    {
+      "nombre": "Bono",
+      "lat": -32.9440112,
+      "lon": -60.6381753
+    }
+  ],
+  "timestamp": "2026-08-01T13:47:09.217602"
+}

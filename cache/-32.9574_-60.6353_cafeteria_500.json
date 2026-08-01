@@ -1,0 +1,30 @@
+{
+  "data": [
+    {
+      "nombre": "Capote",
+      "lat": -32.9598071,
+      "lon": -60.6341956
+    },
+    {
+      "nombre": "Estac|ión Pellegrini",
+      "lat": -32.9586893,
+      "lon": -60.6341972
+    },
+    {
+      "nombre": "Sablé Paris",
+      "lat": -32.9577015,
+      "lon": -60.639587
+    },
+    {
+      "nombre": "Los Doritos & Cia",
+      "lat": -32.9565018,
+      "lon": -60.6302239
+    },
+    {
+      "nombre": "Kettu",
+      "lat": -32.9552987,
+      "lon": -60.6316541
+    }
+  ],
+  "timestamp": "2026-08-01T13:27:16.554476"
+}

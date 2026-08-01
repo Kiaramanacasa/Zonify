@@ -27,36 +27,43 @@ from indec_client import obtener_densidad_zona
 from score import calcular_score, generar_senales
 from gemini_client import generar_explicacion
 
-CACHE_FILE = "cache_competencia.json"
+CACHE_DIR = "cache"
+
+def _cache_path(lat, lon, rubro, radio_metros):
+    os.makedirs(CACHE_DIR, exist_ok=True)
+    clave = f"{lat:.4f}_{lon:.4f}_{rubro}_{radio_metros}"
+    return os.path.join(CACHE_DIR, f"{clave}.json")
+
 
 def consultar_competencia_con_fallback(lat, lon, rubro, radio_metros):
-    """Intenta Overpass. Si falla, usa el último resultado cacheado."""
+    """Intenta Overpass. Si falla, usa el cache de ESA búsqueda puntual (si existe)."""
+    cache_file = _cache_path(lat, lon, rubro, radio_metros)
     try:
         negocios = buscar_competencia(lat, lon, rubro, radio_metros)
-        guardar_cache(negocios)
+        guardar_cache(cache_file, negocios)
         return negocios, False
     except Exception as e:
         print(f"Overpass falló: {e}")
-        negocios_cache = cargar_cache()
+        negocios_cache = cargar_cache(cache_file)
         if negocios_cache is not None:
             return negocios_cache, True
         else:
-            raise Exception("No hay datos de Overpass ni cache disponible")
+            raise Exception("No hay datos de Overpass ni cache disponible para esta búsqueda")
 
 
-def guardar_cache(resultado):
-    with open(CACHE_FILE, "w", encoding="utf-8") as f:
+def guardar_cache(cache_file, resultado):
+    with open(cache_file, "w", encoding="utf-8") as f:
         json.dump({
             "data": resultado,
             "timestamp": datetime.now().isoformat()
         }, f, ensure_ascii=False, indent=2)
 
 
-def cargar_cache():
-    if not os.path.exists(CACHE_FILE):
+def cargar_cache(cache_file):
+    if not os.path.exists(cache_file):
         return None
     try:
-        with open(CACHE_FILE, "r", encoding="utf-8") as f:
+        with open(cache_file, "r", encoding="utf-8") as f:
             cached = json.load(f)
             return cached["data"]
     except Exception:

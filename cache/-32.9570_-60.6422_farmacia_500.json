@@ -1,0 +1,35 @@
+{
+  "data": [
+    {
+      "nombre": "San Jorge",
+      "lat": -32.9581485,
+      "lon": -60.6371666
+    },
+    {
+      "nombre": "Yasparra",
+      "lat": -32.9553658,
+      "lon": -60.6443295
+    },
+    {
+      "nombre": "Benecca",
+      "lat": -32.9567167,
+      "lon": -60.6450174
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9578764,
+      "lon": -60.6452431
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9552824,
+      "lon": -60.6382072
+    },
+    {
+      "nombre": "FarmaVip",
+      "lat": -32.9572669,
+      "lon": -60.6421986
+    }
+  ],
+  "timestamp": "2026-08-01T13:22:09.188009"
+}
