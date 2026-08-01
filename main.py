@@ -22,7 +22,8 @@ from config import RADIO_DEFAULT_METROS, RUBROS
 from geocode import geocodificar
 from overpass_client import buscar_competencia
 from places_client import enriquecer_con_ratings
-from score import calcular_score
+from indec_client import obtener_densidad_zona
+from score import calcular_score, generar_senales
 from gemini_client import generar_explicacion
 
 
@@ -41,12 +42,25 @@ def correr_pipeline(direccion: str, rubro: str, radio_metros: int, lat: float = 
     print("→ Enriqueciendo con ratings de Google Places...")
     negocios = enriquecer_con_ratings(negocios)
 
+    print("→ Consultando densidad poblacional (INDEC)...")
+    densidad_zona = obtener_densidad_zona(lat, lon)
+    if densidad_zona is not None:
+        print(f"  Densidad: {densidad_zona} hab/ha")
+    else:
+        print("  Sin dato INDEC disponible para este punto (se usa la fórmula de 3 variables)")
+
     print("→ Calculando score...")
-    resultado_score = calcular_score(negocios)
+    resultado_score = calcular_score(negocios, densidad_zona=densidad_zona)
     print(f"  Score: {resultado_score['score']}/100")
 
+    senales = generar_senales(resultado_score["detalle"])
+    if senales:
+        print("  Señales detectadas:")
+        for s in senales:
+            print(f"    - {s}")
+
     print("→ Generando explicación con Gemini...")
-    explicacion = generar_explicacion(direccion, rubro, resultado_score)
+    explicacion = generar_explicacion(direccion, rubro, resultado_score, senales=senales)
 
     return {
         "direccion": direccion,
@@ -57,6 +71,7 @@ def correr_pipeline(direccion: str, rubro: str, radio_metros: int, lat: float = 
         "negocios": negocios,
         "score": resultado_score["score"],
         "detalle_score": resultado_score["detalle"],
+        "senales": senales,
         "explicacion": explicacion,
     }
 
@@ -110,6 +125,16 @@ def main():
     print(f"SCORE: {resultado['score']}/100")
     print("=" * 50)
     print(resultado["explicacion"])
+    print(
+        "\n⚠️  Alcance del modelo: este score evalúa condiciones de mercado y "
+        "ubicación para un local chico de un solo rubro (demanda local, "
+        "competencia, satisfacción de clientes, densidad poblacional). "
+        "NO contempla factores macroeconómicos (crisis de consumo a nivel "
+        "país), disputas societarias/de gestión, ni formatos de negocio "
+        "complejos (shoppings, multimarca, grandes superficies). Es una "
+        "herramienta de apoyo a la decisión, no un reemplazo del juicio "
+        "del emprendedor."
+    )
     print(f"\nResultado completo guardado en: {args.out}")
 
 

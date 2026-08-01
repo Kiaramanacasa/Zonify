@@ -73,6 +73,15 @@ def enriquecer_con_ratings(negocios: list[dict], pausa_segundos: float = 0.1) ->
     api_key = _get_api_key()
 
     for negocio in negocios:
+        # Si OSM no tiene el nombre cargado (pasa seguido con negocios chicos),
+        # NO lo buscamos en Google Places: buscar literalmente "Sin nombre"
+        # devuelve matches falsos/irrelevantes que contaminan el score con
+        # datos de un negocio que no tiene nada que ver.
+        if not negocio.get("nombre") or negocio["nombre"] == "Sin nombre":
+            negocio["rating"] = None
+            negocio["reviews"] = 0
+            continue
+
         try:
             rating, reviews = _buscar_rating(negocio["nombre"], negocio["lat"], negocio["lon"], api_key)
         except requests.RequestException:

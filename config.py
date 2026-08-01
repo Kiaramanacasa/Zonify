@@ -60,10 +60,26 @@ DEMANDA_CAP_RESENAS = 500
 # consideramos "saturación máxima" (satura el score de saturación en 1.0)
 SATURACION_CAP_NEGOCIOS = 15
 
-# Pesos de la fórmula (ver PDF: 40/40/20)
-PESO_DEMANDA = 40
-PESO_SATURACION = 40
-PESO_OPORTUNIDAD = 20
+# Pesos de la fórmula CON la 4ta variable (densidad poblacional INDEC).
+# Si no hay dato de densidad disponible para un punto (falta el archivo
+# local, o el punto cae fuera de la cobertura del dataset), score.py
+# redistribuye PESO_DENSIDAD proporcionalmente entre las otras tres y
+# listo, sin romper nada — la fórmula "cae" sola al 40/40/20 original.
+PESO_DEMANDA = 35
+PESO_SATURACION = 35
+PESO_OPORTUNIDAD = 15
+PESO_DENSIDAD = 15
 
 # Rating "neutro" a usar cuando un negocio no tiene rating en Google Places
 RATING_NEUTRO = 3.5
+
+# --- Parámetros de la 4ta variable: densidad poblacional (INDEC 2022) ---
+
+# Ruta al archivo local de radios censales con densidad (GeoJSON).
+# Hay que descargarlo a mano una sola vez, ver indec_client.py y el README.
+RUTA_RADIOS_CENSALES_GEOJSON = "data/radios_censales.geojson"
+
+# Densidad (hab/ha) a partir de la cual consideramos "zona densa" (satura
+# el score de densidad en 1.0). Ajustar según lo que se vea en Rosario:
+# zonas céntricas rondan 150-250 hab/ha, periferia baja mucho menos.
+DENSIDAD_CAP_HAB_HA = 200

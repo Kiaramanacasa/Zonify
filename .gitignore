@@ -3,4 +3,5 @@ __pycache__/
 *.pyc
 resultado.json
 backup_farmacia.json
-backup_kiosco.json
+backup_kiosco.jsonresultado.json
+mapa.html

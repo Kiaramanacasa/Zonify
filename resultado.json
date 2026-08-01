@@ -1,26 +1,139 @@
 {
-  "direccion": "Bulevar Oroño y Pellegrini, Rosario",
-  "rubro": "gimnasio",
-  "radio_metros": 800,
-  "lat": -32.952,
-  "lon": -60.655,
+  "direccion": "Pellegrini 1200, Rosario, Argentina",
+  "rubro": "kiosco",
+  "radio_metros": 500,
+  "lat": -32.9569614,
+  "lon": -60.6421636,
   "negocios": [
     {
-      "nombre": "Gimnasio Namaste",
-      "lat": -32.9490625,
-      "lon": -60.647714,
-      "rating": 4.8,
-      "reviews": 149
+      "nombre": "Sin nombre",
+      "lat": -32.9544394,
+      "lon": -60.6439958,
+      "rating": null,
+      "reviews": 0
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9542528,
+      "lon": -60.6431304,
+      "rating": null,
+      "reviews": 0
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9567385,
+      "lon": -60.6430215,
+      "rating": null,
+      "reviews": 0
+    },
+    {
+      "nombre": "Cyber Coyote",
+      "lat": -32.9553216,
+      "lon": -60.6446252,
+      "rating": 3.6,
+      "reviews": 313
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9556353,
+      "lon": -60.6447628,
+      "rating": null,
+      "reviews": 0
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9567495,
+      "lon": -60.6448342,
+      "rating": null,
+      "reviews": 0
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9567248,
+      "lon": -60.6449501,
+      "rating": null,
+      "reviews": 0
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9566728,
+      "lon": -60.6433631,
+      "rating": null,
+      "reviews": 0
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9571404,
+      "lon": -60.6451197,
+      "rating": null,
+      "reviews": 0
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.954196,
+      "lon": -60.6443501,
+      "rating": null,
+      "reviews": 0
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9572696,
+      "lon": -60.6439534,
+      "rating": null,
+      "reviews": 0
+    },
+    {
+      "nombre": "Jorgito el Potro",
+      "lat": -32.9580131,
+      "lon": -60.644073,
+      "rating": 4,
+      "reviews": 22
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9601301,
+      "lon": -60.6443877,
+      "rating": null,
+      "reviews": 0
+    },
+    {
+      "nombre": "San Valentín",
+      "lat": -32.9600697,
+      "lon": -60.6446438,
+      "rating": 3.4,
+      "reviews": 5
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.95466,
+      "lon": -60.6429866,
+      "rating": null,
+      "reviews": 0
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9540573,
+      "lon": -60.6383957,
+      "rating": null,
+      "reviews": 0
     }
   ],
-  "score": 50.1,
+  "score": 38.7,
   "detalle_score": {
-    "cantidad_negocios": 1,
-    "total_reviews": 149,
-    "rating_promedio": 4.8,
-    "demanda_normalizada": 0.298,
-    "saturacion_normalizada": 0.067,
-    "oportunidad_por_insatisfaccion": 0.04
+    "cantidad_negocios": 16,
+    "total_reviews": 340,
+    "rating_promedio": 3.67,
+    "demanda_normalizada": 0.68,
+    "saturacion_normalizada": 1.0,
+    "oportunidad_por_insatisfaccion": 0.267,
+    "densidad_zona_hab_ha": 145.07,
+    "densidad_normalizada": 0.725,
+    "usa_dato_indec": true
   },
-  "explicacion": "Abrir un gimnasio en la esquina de Oroño y Pellegrini representa una oportunidad intermedia: tiene potencial, pero no es un negocio de éxito garantizado sin una buena estrategia. La buena noticia es que la zona no está para nada saturada de opciones y existe un público activo en la zona que busca este tipo de servicio. Sin embargo, el único rival fuerte que opera allí hace un trabajo excelente y tiene a sus clientes profundamente conformes con lo que ofrece. Por eso, te recomiendo avanzar solo si podés diferenciarte claramente de ellos, apostando a un tipo de entrenamiento específico, mejores instalaciones u horarios de atención que esa competencia hoy no esté cubriendo."
+  "senales": [
+    "Alta competencia del mismo rubro en la zona",
+    "Buen volumen de clientes potenciales (por reseñas del rubro en la zona)",
+    "Alta densidad de población permanente en la zona"
+  ],
+  "explicacion": "Hoy en día no resulta muy aconsejable abrir un kiosco en esa altura de Pellegrini, ya que el análisis muestra señales de un mercado bastante exigente y peleado. Si bien la zona tiene un flujo constante de gente y muchísimos vecinos en el barrio que compran activamente en este tipo de locales, la avenida ya se encuentra sumamente saturada de comercios de tu mismo rubro. La ventaja es que el servicio de la competencia actual es apenas aceptable y deja espacio para superarlos en atención, aunque repartirse a los clientes entre tantas opciones requerirá un esfuerzo grande. Como recomendación concreta, te conviene buscar una ubicación cercana con menor competencia o, si decidís apostar por esta cuadra, diferenciarte desde el primer día con un horario extendido, servicios extra o productos que hoy tus vecinos no estén ofreciendo."
 }

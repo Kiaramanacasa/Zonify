@@ -22,9 +22,10 @@ def _configurar():
     genai.configure(api_key=api_key)
 
 
-def generar_explicacion(direccion: str, rubro: str, resultado_score: dict) -> str:
+def generar_explicacion(direccion: str, rubro: str, resultado_score: dict, senales: list[str] = None) -> str:
     """
     resultado_score es el dict que devuelve score.calcular_score()
+    senales es la lista opcional que devuelve score.generar_senales()
     """
     _configurar()
 
@@ -32,6 +33,15 @@ def generar_explicacion(direccion: str, rubro: str, resultado_score: dict) -> st
     modelo = genai.GenerativeModel(modelo_nombre)
 
     detalle = resultado_score["detalle"]
+
+    linea_densidad = ""
+    if detalle.get("usa_dato_indec"):
+        linea_densidad = f"- Densidad poblacional real de la zona (INDEC 2022): {detalle['densidad_zona_hab_ha']} habitantes por hectárea\n"
+
+    linea_senales = ""
+    if senales:
+        lista_senales = "\n".join(f"  * {s}" for s in senales)
+        linea_senales = f"\nSeñales detectadas por el sistema:\n{lista_senales}\n"
 
     prompt = f"""
 Sos un asistente que le explica a un dueño de pyme, en lenguaje simple y
@@ -44,14 +54,16 @@ Datos:
 - Cantidad de negocios del mismo rubro en la zona: {detalle['cantidad_negocios']}
 - Total de reseñas de esos negocios (proxy de demanda): {detalle['total_reviews']}
 - Rating promedio de la competencia: {detalle['rating_promedio']}
-
+{linea_densidad}{linea_senales}
 Escribí 3 a 5 oraciones explicando:
-1. Si conviene o no abrir ahí, en base al score.
+1. Si conviene o no abrir ahí, en base al score y las señales detectadas.
 2. Por qué (mencionando demanda, saturación y qué tan bien atendida
-   está hoy la competencia).
+   está hoy la competencia{", y el nivel de movimiento de gente en la zona según la densidad poblacional" if linea_densidad else ""}).
 3. Una recomendación concreta y accionable.
 
-No repitas los números tal cual, tradúcilos a lenguaje natural.
+No repitas los números tal cual, tradúcilos a lenguaje natural. No uses
+frases como "riesgo de fracaso" — hablá de "señales de mercado exigente"
+o similar, sin prometer certeza sobre el éxito o fracaso del negocio.
 """
 
     respuesta = modelo.generate_content(prompt)
