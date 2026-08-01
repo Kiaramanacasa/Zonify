@@ -26,24 +26,28 @@ def generar_explicacion(direccion: str, rubro: str, resultado_score: dict, senal
     """
     resultado_score es el dict que devuelve score.calcular_score()
     senales es la lista opcional que devuelve score.generar_senales()
+
+    Si Gemini falla por cualquier motivo, devuelve un texto genérico
+    en vez de lanzar una excepción (para no tirar abajo todo el análisis).
     """
-    _configurar()
+    try:
+        _configurar()
 
-    modelo_nombre = os.environ.get("GEMINI_MODEL", MODELO_DEFAULT)
-    modelo = genai.GenerativeModel(modelo_nombre)
+        modelo_nombre = os.environ.get("GEMINI_MODEL", MODELO_DEFAULT)
+        modelo = genai.GenerativeModel(modelo_nombre)
 
-    detalle = resultado_score["detalle"]
+        detalle = resultado_score["detalle"]
 
-    linea_densidad = ""
-    if detalle.get("usa_dato_indec"):
-        linea_densidad = f"- Densidad poblacional real de la zona (INDEC 2022): {detalle['densidad_zona_hab_ha']} habitantes por hectárea\n"
+        linea_densidad = ""
+        if detalle.get("usa_dato_indec"):
+            linea_densidad = f"- Densidad poblacional real de la zona (INDEC 2022): {detalle['densidad_zona_hab_ha']} habitantes por hectárea\n"
 
-    linea_senales = ""
-    if senales:
-        lista_senales = "\n".join(f"  * {s}" for s in senales)
-        linea_senales = f"\nSeñales detectadas por el sistema:\n{lista_senales}\n"
+        linea_senales = ""
+        if senales:
+            lista_senales = "\n".join(f"  * {s}" for s in senales)
+            linea_senales = f"\nSeñales detectadas por el sistema:\n{lista_senales}\n"
 
-    prompt = f"""
+        prompt = f"""
 Sos un asistente que le explica a un dueño de pyme, en lenguaje simple y
 sin tecnicismos, si conviene abrir un negocio en una zona.
 
@@ -66,8 +70,17 @@ frases como "riesgo de fracaso" — hablá de "señales de mercado exigente"
 o similar, sin prometer certeza sobre el éxito o fracaso del negocio.
 """
 
-    respuesta = modelo.generate_content(prompt)
-    return respuesta.text
+        respuesta = modelo.generate_content(prompt)
+        return respuesta.text
+
+    except Exception as e:
+        print(f"⚠️ Gemini falló, usando explicación genérica: {e}")
+        return (
+            f"No pudimos generar una explicación personalizada en este momento, "
+            f"pero el score de {resultado_score['score']}/100 para '{rubro}' en "
+            f"'{direccion}' ya refleja el análisis de competencia, reseñas y "
+            f"densidad poblacional de la zona."
+        )
 
 
 def listar_modelos_disponibles():
