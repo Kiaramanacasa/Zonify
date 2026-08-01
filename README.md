@@ -1,4 +1,4 @@
-# ZonaClara / UbicaIA — boceto MVP
+# Ubify — boceto MVP
 
 ## Setup
 
