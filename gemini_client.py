@@ -1,119 +1,97 @@
-"""
-Le pasa el score + los datos crudos a Gemini para que genere una
-explicación en lenguaje simple de por qué conviene o no abrir en esa zona.
-
-Usa el SDK oficial (pip install google-generativeai). El modelo se puede
-cambiar por variable de entorno sin tocar código, por si cambia el nombre
-del modelo disponible en la free tier el día de la demo.
-"""
+"""Cliente de Gemini para explicaciones y conversaciones de ZonaClara."""
 
 import os
-import google.generativeai as genai
 
-MODELO_DEFAULT = "gemini-flash-latest"
+from google import genai
+from google.genai import types
 
 
-def _configurar():
+MODELO_DEFAULT = "gemini-3.5-flash"
+
+
+def gemini_configurado() -> bool:
+    return bool(os.environ.get("GEMINI_API_KEY"))
+
+
+def obtener_modelo() -> str:
+    return os.environ.get("GEMINI_MODEL", MODELO_DEFAULT)
+
+
+def crear_cliente() -> genai.Client:
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
         raise RuntimeError(
-            "Falta GEMINI_API_KEY en las variables de entorno. Revisá tu archivo .env"
+            "Falta GEMINI_API_KEY en las variables de entorno. Revisa tu archivo .env"
         )
-    genai.configure(api_key=api_key)
+    return genai.Client(api_key=api_key)
 
 
-def generar_explicacion(direccion: str, rubro: str, resultado_score: dict, senales: list[str] = None) -> str:
-    """
-    resultado_score es el dict que devuelve score.calcular_score()
-    senales es la lista opcional que devuelve score.generar_senales()
+def generar_explicacion(
+    direccion: str,
+    rubro: str,
+    resultado_score: dict,
+    senales: list[str] | None = None,
+) -> str:
+    """Explica un score ya calculado sin modificar sus datos ni conclusiones."""
+    detalle = resultado_score["detalle"]
+    densidad = detalle.get("densidad_zona_hab_ha")
+    datos = {
+        "direccion": direccion,
+        "rubro": rubro,
+        "indice_heuristico": resultado_score["score"],
+        "cantidad_competidores": detalle["cantidad_negocios"],
+        "total_resenas": detalle["total_reviews"],
+        "rating_promedio": detalle["rating_promedio"],
+        "densidad_residencial_hab_ha": densidad,
+        "senales": senales or [],
+    }
 
-    Si Gemini falla por cualquier motivo, devuelve un texto genérico
-    en vez de lanzar una excepción (para no tirar abajo todo el análisis).
-    """
     try:
-        _configurar()
-
-        modelo_nombre = os.environ.get("GEMINI_MODEL", MODELO_DEFAULT)
-        modelo = genai.GenerativeModel(modelo_nombre)
-
-        detalle = resultado_score["detalle"]
-
-        linea_densidad = ""
-        if detalle.get("usa_dato_indec"):
-            linea_densidad = f"- Densidad poblacional real de la zona (INDEC 2022): {detalle['densidad_zona_hab_ha']} habitantes por hectárea\n"
-
-        linea_senales = ""
-        if senales:
-            lista_senales = "\n".join(f"  * {s}" for s in senales)
-            linea_senales = f"\nSeñales detectadas por el sistema:\n{lista_senales}\n"
-
-        prompt = f"""
-Sos un asistente que le explica a un dueño de pyme, en lenguaje simple y
-sin tecnicismos, si conviene abrir un negocio en una zona.
-
-Datos:
-- Dirección: {direccion}
-- Rubro: {rubro}
-- Score final (0 a 100, más alto = más conviene): {resultado_score['score']}
-- Cantidad de negocios del mismo rubro en la zona: {detalle['cantidad_negocios']}
-- Total de reseñas de esos negocios (proxy de demanda): {detalle['total_reviews']}
-- Rating promedio de la competencia: {detalle['rating_promedio']}
-{linea_densidad}{linea_senales}
-Escribí 3 a 5 oraciones explicando:
-1. Si conviene o no abrir ahí, en base al score y las señales detectadas.
-2. Por qué (mencionando demanda, saturación y qué tan bien atendida
-   está hoy la competencia{", y el nivel de movimiento de gente en la zona según la densidad poblacional" if linea_densidad else ""}).
-3. Una recomendación concreta y accionable.
-
-No repitas los números tal cual, tradúcilos a lenguaje natural. No uses
-frases como "riesgo de fracaso" — hablá de "señales de mercado exigente"
-o similar, sin prometer certeza sobre el éxito o fracaso del negocio.
-"""
-
-        respuesta = modelo.generate_content(prompt)
+        with crear_cliente() as cliente:
+            respuesta = cliente.models.generate_content(
+                model=obtener_modelo(),
+                contents=str(datos),
+                config=types.GenerateContentConfig(
+                    system_instruction=(
+                        "Sos el asistente explicativo de ZonaClara. Explica en espanol "
+                        "simple las senales observadas en 3 a 5 oraciones. El indice es "
+                        "heuristico: no afirmes que una ubicacion conviene, no predigas "
+                        "rentabilidad y no inventes datos. Distingui densidad residencial "
+                        "de transito peatonal. Cerra con un aspecto concreto que el usuario "
+                        "deberia relevar presencialmente."
+                    ),
+                    temperature=0.2,
+                    max_output_tokens=700,
+                    thinking_config=types.ThinkingConfig(thinking_budget=0),
+                ),
+            )
+        if not respuesta.text:
+            raise RuntimeError("Gemini devolvio una respuesta vacia")
         return respuesta.text
-
-    except Exception as e:
-        print(f"⚠️ Gemini falló, usando explicación genérica: {e}")
+    except Exception as error:
+        print(f"Gemini fallo, usando explicacion generica: {error}")
+        componentes = "competencia y actividad digital"
+        if densidad is not None:
+            componentes += ", junto con densidad residencial"
         return (
-            f"No pudimos generar una explicación personalizada en este momento, "
-            f"pero el score de {resultado_score['score']}/100 para '{rubro}' en "
-            f"'{direccion}' ya refleja el análisis de competencia, reseñas y "
-            f"densidad poblacional de la zona."
+            f"El indice heuristico es {resultado_score['score']}/100 para "
+            f"{rubro} en {direccion}. Resume senales de {componentes}. "
+            "Usalo para priorizar un relevamiento presencial, no como una "
+            "prediccion de rentabilidad."
         )
 
 
 def listar_modelos_disponibles():
-    """
-    Función de diagnóstico: imprime los modelos que tu API key puede usar
-    ahora mismo con generateContent. Útil porque Google va discontinuando
-    nombres de modelos con frecuencia.
-    """
-    _configurar()
-    for m in genai.list_models():
-        if "generateContent" in m.supported_generation_methods:
-            print(m.name)
+    with crear_cliente() as cliente:
+        for modelo in cliente.models.list():
+            print(modelo.name)
 
 
 if __name__ == "__main__":
-    from dotenv import load_dotenv
-    load_dotenv()
-
     import sys
+
+    from dotenv import load_dotenv
+
+    load_dotenv()
     if "--listar-modelos" in sys.argv:
         listar_modelos_disponibles()
-        sys.exit(0)
-
-    # Prueba rápida manual (requiere GEMINI_API_KEY seteada)
-    ejemplo_resultado = {
-        "score": 68.5,
-        "detalle": {
-            "cantidad_negocios": 4,
-            "total_reviews": 210,
-            "rating_promedio": 3.8,
-            "demanda_normalizada": 0.42,
-            "saturacion_normalizada": 0.27,
-            "oportunidad_por_insatisfaccion": 0.24,
-        },
-    }
-    print(generar_explicacion("Córdoba 1500, Rosario", "cafeteria", ejemplo_resultado))

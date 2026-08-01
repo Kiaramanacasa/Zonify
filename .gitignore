@@ -1,7 +1,9 @@
 .env
+.cache/
 __pycache__/
+.venv/
 *.pyc
 resultado.json
 backup_farmacia.json
-backup_kiosco.jsonresultado.json
+backup_kiosco.json
 mapa.html

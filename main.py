@@ -12,6 +12,7 @@ Flujo (tal cual el PDF):
     5. Generar explicación en lenguaje simple                [Gemini]
 """
 import argparse
+import hashlib
 import json
 import sys
 import os
@@ -22,47 +23,76 @@ from dotenv import load_dotenv
 from config import RADIO_DEFAULT_METROS, RUBROS
 from geocode import geocodificar
 from overpass_client import buscar_competencia
-from places_client import enriquecer_con_ratings
+from places_client import enriquecer_con_ratings, validar_configuracion_places
 from indec_client import obtener_densidad_zona
 from score import calcular_score, generar_senales
 from gemini_client import generar_explicacion
 
-CACHE_FILE = "cache_competencia.json"
+CACHE_DIR = ".cache/competencia"
+
+
+def ruta_cache(lat, lon, rubro, radio_metros):
+    clave = f"{round(lat, 6)}|{round(lon, 6)}|{rubro}|{radio_metros}"
+    nombre = hashlib.sha256(clave.encode("utf-8")).hexdigest()[:20]
+    return os.path.join(CACHE_DIR, f"{nombre}.json")
 
 def consultar_competencia_con_fallback(lat, lon, rubro, radio_metros):
-    """Intenta Overpass. Si falla, usa el último resultado cacheado."""
+    """Intenta Overpass. Si falla, usa un cache de la misma consulta."""
     try:
         negocios = buscar_competencia(lat, lon, rubro, radio_metros)
-        guardar_cache(negocios)
+        guardar_cache(negocios, lat, lon, rubro, radio_metros)
         return negocios, False
     except Exception as e:
         print(f"Overpass falló: {e}")
-        negocios_cache = cargar_cache()
+        negocios_cache = cargar_cache(lat, lon, rubro, radio_metros)
         if negocios_cache is not None:
             return negocios_cache, True
         else:
-            raise Exception("No hay datos de Overpass ni cache disponible")
+            raise RuntimeError(
+                "Overpass no respondio y no hay un cache compatible para esta consulta. "
+                f"Detalle: {e}"
+            ) from e
 
 
-def guardar_cache(resultado):
-    with open(CACHE_FILE, "w", encoding="utf-8") as f:
+def guardar_cache(resultado, lat, lon, rubro, radio_metros):
+    archivo = ruta_cache(lat, lon, rubro, radio_metros)
+    os.makedirs(CACHE_DIR, exist_ok=True)
+    with open(archivo, "w", encoding="utf-8") as f:
         json.dump({
             "data": resultado,
-            "timestamp": datetime.now().isoformat()
+            "timestamp": datetime.now().isoformat(),
+            "query": {
+                "lat": round(lat, 6),
+                "lon": round(lon, 6),
+                "rubro": rubro,
+                "radio_metros": radio_metros,
+            },
         }, f, ensure_ascii=False, indent=2)
 
 
-def cargar_cache():
-    if not os.path.exists(CACHE_FILE):
+def cargar_cache(lat, lon, rubro, radio_metros):
+    archivo = ruta_cache(lat, lon, rubro, radio_metros)
+    if not os.path.exists(archivo):
         return None
     try:
-        with open(CACHE_FILE, "r", encoding="utf-8") as f:
+        with open(archivo, "r", encoding="utf-8") as f:
             cached = json.load(f)
+            query = cached.get("query", {})
+            consulta_actual = {
+                "lat": round(lat, 6),
+                "lon": round(lon, 6),
+                "rubro": rubro,
+                "radio_metros": radio_metros,
+            }
+            if query != consulta_actual:
+                return None
             return cached["data"]
     except Exception:
         return None
 
 def correr_pipeline(direccion: str, rubro: str, radio_metros: int, lat: float = None, lon: float = None) -> dict:
+    validar_configuracion_places()
+
     if lat is not None and lon is not None:
         print(f"→ Usando coordenadas manuales: lat={lat}, lon={lon}")
     else:

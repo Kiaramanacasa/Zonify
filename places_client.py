@@ -35,6 +35,11 @@ def _get_api_key() -> str:
     return api_key
 
 
+def validar_configuracion_places() -> None:
+    """Falla antes de consultar otras fuentes si Places no esta configurado."""
+    _get_api_key()
+
+
 def _buscar_rating(nombre: str, lat: float, lon: float, api_key: str) -> tuple[float | None, int]:
     headers = {
         "Content-Type": "application/json",

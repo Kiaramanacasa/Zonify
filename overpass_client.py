@@ -7,10 +7,16 @@ todo el mundo, así que para la demo en vivo conviene tener resultados de
 respaldo ya guardados (ver riesgos en el PDF).
 """
 
+import os
+import time
+
 import requests
 from config import RUBROS
 
-OVERPASS_URL = "https://overpass-api.de/api/interpreter"
+OVERPASS_URL = (
+    os.environ.get("OVERPASS_URL")
+    or "https://overpass-api.de/api/interpreter"
+)
 
 
 def buscar_competencia(lat: float, lon: float, rubro: str, radio_metros: int) -> list[dict]:
@@ -48,11 +54,29 @@ def buscar_competencia(lat: float, lon: float, rubro: str, radio_metros: int) ->
         # User-Agent descriptivo (el genérico "python-requests/x.x" no sirve)
         "User-Agent": "ZonaClara-Hackathon/0.1 (contacto@ejemplo.com)",
         "Accept": "application/json",
-        "Accept-Encoding": "gzip, deflate, br",
+        "Accept-Encoding": "gzip, deflate",
     }
 
-    resp = requests.post(OVERPASS_URL, data={"data": query}, headers=headers, timeout=30)
-    resp.raise_for_status()
+    ultimo_error = None
+    for intento in range(2):
+        try:
+            # Las consultas del MVP son cortas. GET evita timeouts observados en
+            # el proxy POST del endpoint publico durante la demo.
+            resp = requests.get(
+                OVERPASS_URL,
+                params={"data": query},
+                headers=headers,
+                timeout=35,
+            )
+            resp.raise_for_status()
+            break
+        except requests.RequestException as error:
+            ultimo_error = error
+            if intento == 0:
+                time.sleep(1)
+    else:
+        raise RuntimeError(f"Overpass no respondio despues de 2 intentos: {ultimo_error}")
+
     data = resp.json()
 
     negocios = []
