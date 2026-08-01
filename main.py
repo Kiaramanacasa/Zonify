@@ -11,10 +11,11 @@ Flujo (tal cual el PDF):
     4. Calcular el score (fórmula 40/40/20)                 [local, sin API]
     5. Generar explicación en lenguaje simple                [Gemini]
 """
-
 import argparse
 import json
 import sys
+import os
+from datetime import datetime
 
 from dotenv import load_dotenv
 
@@ -26,6 +27,40 @@ from indec_client import obtener_densidad_zona
 from score import calcular_score, generar_senales
 from gemini_client import generar_explicacion
 
+CACHE_FILE = "resultado.json"
+
+def consultar_competencia_con_fallback(lat, lon, rubro, radio_metros):
+    """Intenta Overpass. Si falla, usa el último resultado cacheado."""
+    try:
+        negocios = buscar_competencia(lat, lon, rubro, radio_metros)
+        guardar_cache(negocios)
+        return negocios, False
+    except Exception as e:
+        print(f"Overpass falló: {e}")
+        negocios_cache = cargar_cache()
+        if negocios_cache is not None:
+            return negocios_cache, True
+        else:
+            raise Exception("No hay datos de Overpass ni cache disponible")
+
+
+def guardar_cache(resultado):
+    with open(CACHE_FILE, "w", encoding="utf-8") as f:
+        json.dump({
+            "data": resultado,
+            "timestamp": datetime.now().isoformat()
+        }, f, ensure_ascii=False, indent=2)
+
+
+def cargar_cache():
+    if not os.path.exists(CACHE_FILE):
+        return None
+    try:
+        with open(CACHE_FILE, "r", encoding="utf-8") as f:
+            cached = json.load(f)
+            return cached["data"]
+    except Exception:
+        return None
 
 def correr_pipeline(direccion: str, rubro: str, radio_metros: int, lat: float = None, lon: float = None) -> dict:
     if lat is not None and lon is not None:
@@ -36,7 +71,9 @@ def correr_pipeline(direccion: str, rubro: str, radio_metros: int, lat: float = 
         print(f"  lat={lat}, lon={lon}")
 
     print(f"→ Buscando competencia de '{rubro}' en un radio de {radio_metros}m (Overpass)...")
-    negocios = buscar_competencia(lat, lon, rubro, radio_metros)
+    negocios, uso_cache = consultar_competencia_con_fallback(lat, lon, rubro, radio_metros)
+    if uso_cache:
+        print("  ⚠️ Overpass no respondió, usando datos cacheados")
     print(f"  Encontrados {len(negocios)} negocios")
 
     print("→ Enriqueciendo con ratings de Google Places...")
@@ -69,6 +106,7 @@ def correr_pipeline(direccion: str, rubro: str, radio_metros: int, lat: float = 
         "lat": lat,
         "lon": lon,
         "negocios": negocios,
+        "uso_cache": uso_cache,
         "score": resultado_score["score"],
         "detalle_score": resultado_score["detalle"],
         "senales": senales,
