@@ -1,4 +1,4 @@
-# Ubify
+# Zonify
 
 ## Setup
 
