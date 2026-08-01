@@ -1,4 +1,4 @@
-"""Cliente de Gemini para explicaciones y conversaciones de ZonaClara."""
+"""Cliente de Gemini para explicaciones y conversaciones de Ubify."""
 
 import os
 
@@ -53,7 +53,7 @@ def generar_explicacion(
                 contents=str(datos),
                 config=types.GenerateContentConfig(
                     system_instruction=(
-                        "Sos el asistente explicativo de ZonaClara. Explica en espanol "
+                        "Sos el asistente explicativo de Ubify. Explica en espanol "
                         "simple las senales observadas en 3 a 5 oraciones. El indice es "
                         "heuristico: no afirmes que una ubicacion conviene, no predigas "
                         "rentabilidad y no inventes datos. Distingui densidad residencial "

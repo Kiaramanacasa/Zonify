@@ -1,0 +1,50 @@
+{
+  "data": [
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9466457,
+      "lon": -60.6409588
+    },
+    {
+      "nombre": "Estilo Sagasti",
+      "lat": -32.9454805,
+      "lon": -60.6418205
+    },
+    {
+      "nombre": "Nestor Pizzio",
+      "lat": -32.9509938,
+      "lon": -60.6353825
+    },
+    {
+      "nombre": "Sin nombre",
+      "lat": -32.9436066,
+      "lon": -60.6390219
+    },
+    {
+      "nombre": "Peluquería Arqui Uomo",
+      "lat": -32.9488062,
+      "lon": -60.6326029
+    },
+    {
+      "nombre": "Magic By Walter",
+      "lat": -32.9488858,
+      "lon": -60.6321441
+    },
+    {
+      "nombre": "Gerardo",
+      "lat": -32.9487621,
+      "lon": -60.6336932
+    },
+    {
+      "nombre": "Tu Estiló",
+      "lat": -32.9465983,
+      "lon": -60.633356
+    },
+    {
+      "nombre": "Yamir",
+      "lat": -32.9466206,
+      "lon": -60.6349958
+    }
+  ],
+  "timestamp": "2026-08-01T13:13:04.928271"
+}

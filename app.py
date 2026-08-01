@@ -16,7 +16,7 @@ from mapa import generar_mapa
 load_dotenv()
 
 st.set_page_config(
-    page_title="ZonaClara",
+    page_title="Ubify",
     page_icon="ZC",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -219,7 +219,7 @@ def mostrar_acceso():
             <div class="zc-kicker">Acceso de demostracion</div>
             <h1>Entende una ubicacion antes de recorrerla.</h1>
             <p class="zc-lead">
-                ZonaClara combina competencia mapeada, actividad digital y
+                Ubify combina competencia mapeada, actividad digital y
                 densidad residencial para ayudarte a decidir que ubicaciones
                 merecen una investigacion mas profunda.
             </p>
@@ -259,7 +259,7 @@ def mostrar_acceso():
 
 def mostrar_navegacion():
     with st.sidebar:
-        st.markdown('<div class="zc-brand">ZonaClara</div>', unsafe_allow_html=True)
+        st.markdown('<div class="zc-brand">Ubify</div>', unsafe_allow_html=True)
         st.caption("Analisis de ubicacion comercial")
         st.divider()
         st.markdown("**Dashboard**")

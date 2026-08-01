@@ -134,7 +134,7 @@ class MapaSeguroTest(unittest.TestCase):
 
         contenido = generar_mapa(resultado)
 
-        self.assertNotIn("<title>ZonaClara — <script>", contenido)
+        self.assertNotIn("<title>Ubify — <script>", contenido)
         self.assertNotIn("<li><b>senal</b></li>", contenido)
         self.assertNotIn("<img src=x onerror=alert(1)>", contenido)
 

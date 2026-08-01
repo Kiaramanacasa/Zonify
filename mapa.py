@@ -70,7 +70,7 @@ def generar_mapa(resultado: dict) -> str:
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>ZonaClara — {direccion_html}</title>
+<title>Ubify — {direccion_html}</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style>
@@ -78,7 +78,7 @@ def generar_mapa(resultado: dict) -> str:
   #panel {{
     position: absolute; top: 12px; left: 12px; z-index: 1000;
     background: white; padding: 14px 18px; border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.25); max-width: 320px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.25); max-width: 340px;
   }}
   #panel h2 {{ margin: 0 0 4px 0; font-size: 16px; }}
   #panel .score {{ font-size: 28px; font-weight: 700; color: #111827; }}
@@ -97,8 +97,6 @@ def generar_mapa(resultado: dict) -> str:
 <div id="panel">
   <h2>{rubro_html} — {direccion_html}</h2>
   <div class="sub">Radio de búsqueda: {radio_metros} m · {len(negocios)} negocios encontrados</div>
-  <div class="score">{score}/100</div>
-  {bloque_senales}
 </div>
 
 <div id="leyenda">

@@ -52,7 +52,7 @@ def buscar_competencia(lat: float, lon: float, rubro: str, radio_metros: int) ->
     headers = {
         # overpass-api.de empezó a rechazar con 406 los requests sin un
         # User-Agent descriptivo (el genérico "python-requests/x.x" no sirve)
-        "User-Agent": "ZonaClara-Hackathon/0.1 (contacto@ejemplo.com)",
+        "User-Agent": "Ubify-Hackathon/0.1 (contacto@ejemplo.com)",
         "Accept": "application/json",
         "Accept-Encoding": "gzip, deflate",
     }

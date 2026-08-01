@@ -106,7 +106,7 @@ def procesar_mensaje_preparacion(
             contents=json.dumps(contexto, ensure_ascii=False),
             config=types.GenerateContentConfig(
                 system_instruction=(
-                    "Sos el asistente de preparacion de ZonaClara. Reuni solamente "
+                    "Sos el asistente de preparacion de Ubify. Reuni solamente "
                     "direccion dentro de Rosario, rubro y radio. No ejecutes analisis, "
                     "no recomiendes ubicaciones y no inventes valores. Extrae solo datos "
                     "que el usuario haya dicho. Si falta algo, pregunta una sola cosa por "
@@ -212,7 +212,7 @@ def responder_sobre_analisis(
             contents=json.dumps(contexto, ensure_ascii=False),
             config=types.GenerateContentConfig(
                 system_instruction=(
-                    "Sos el asistente de resultados de ZonaClara. Responde solamente con "
+                    "Sos el asistente de resultados de Ubify. Responde solamente con "
                     "datos presentes en el analisis recibido. Explica score, senales, "
                     "fuentes y limites. No recalcules el score, no inventes datos, no "
                     "predigas rentabilidad y no recomiendes invertir. Si el analisis no "

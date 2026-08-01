@@ -1,5 +1,5 @@
 """
-Configuración central de ZonaClara.
+Configuración central de Ubify.
 
 - RUBROS: mapea un rubro "humano" a los tags que hay que buscar en
   OpenStreetMap (Overpass) y al "type" equivalente de Google Places.

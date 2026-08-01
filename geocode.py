@@ -47,7 +47,7 @@ def geocodificar(direccion: str) -> tuple[float, float]:
     }
     headers = {
         # Nominatim requiere un User-Agent que identifique la app
-        "User-Agent": "ZonaClara-Hackathon/0.1 (contacto@ejemplo.com)"
+        "User-Agent": "Ubify-Hackathon/0.1 (contacto@ejemplo.com)"
     }
 
     resp = requests.get(NOMINATIM_URL, params=params, headers=headers, timeout=10)

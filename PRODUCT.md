@@ -12,7 +12,7 @@ de decidir que alternativa investigar.
 
 ## Product Purpose
 
-ZonaClara guía una solicitud de analisis de ubicacion, exige confirmar sus
+Ubify guía una solicitud de analisis de ubicacion, exige confirmar sus
 parametros y presenta competencia mapeada, actividad digital y densidad
 residencial como senales explicables. El resultado es un indice heuristico para
 priorizar investigacion adicional, no una prediccion de rentabilidad ni una
